@@ -1,0 +1,37 @@
+CREATE TABLE IF NOT EXISTS owners (
+  id_owner SERIAL PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  image VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE owners
+ADD COLUMN IF NOT EXISTS image VARCHAR(255);
+
+CREATE TABLE IF NOT EXISTS vehicles (
+  id_vehicle SERIAL PRIMARY KEY,
+  model VARCHAR(160) NOT NULL,
+  image VARCHAR(255),
+  id_owner INTEGER NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_vehicles_owners
+    FOREIGN KEY (id_owner) REFERENCES owners(id_owner)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+);
+
+INSERT INTO owners (name)
+SELECT 'Mariana Torres'
+WHERE NOT EXISTS (SELECT 1 FROM owners LIMIT 1);
+
+INSERT INTO owners (name)
+SELECT 'Carlos Rivera'
+WHERE (SELECT COUNT(*) FROM owners) = 1;
+
+INSERT INTO vehicles (model, image, id_owner)
+SELECT 'Toyota Corolla 2022', NULL, id_owner
+FROM owners
+WHERE name = 'Mariana Torres'
+  AND NOT EXISTS (SELECT 1 FROM vehicles LIMIT 1);

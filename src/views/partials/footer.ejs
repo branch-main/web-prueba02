@@ -1,0 +1,43 @@
+    </main>
+    <script>
+      window.addEventListener("load", () => {
+        window.setTimeout(() => {
+          document.documentElement.classList.remove("is-loading");
+        }, 180);
+      });
+
+      document.querySelectorAll("[data-table-search]").forEach((input) => {
+        const target = document.querySelector(input.dataset.tableSearch);
+
+        if (!target) {
+          return;
+        }
+
+        input.addEventListener("input", () => {
+          const query = input.value.trim().toLowerCase();
+          let visibleRows = 0;
+
+          target.querySelectorAll("[data-search-row]").forEach((row) => {
+            const isVisible = row.dataset.searchRow.toLowerCase().includes(query);
+            row.hidden = !isVisible;
+
+            if (isVisible) {
+              visibleRows += 1;
+            }
+          });
+
+          const emptySearch = target.closest(".overflow-x-auto")?.querySelector("[data-empty-search]");
+          const hasNoResults = Boolean(query) && visibleRows === 0;
+
+          target.hidden = hasNoResults;
+          target.classList.toggle("hidden", hasNoResults);
+
+          if (emptySearch) {
+            emptySearch.hidden = !hasNoResults;
+            emptySearch.classList.toggle("hidden", !hasNoResults);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

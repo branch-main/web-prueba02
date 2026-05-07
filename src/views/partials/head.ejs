@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle || "Garage Ledger" %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Aptos", "ui-sans-serif", "system-ui", "sans-serif"],
+              display: ["Aptos", "ui-sans-serif", "system-ui", "sans-serif"]
+            },
+            colors: {
+              ink: "#10151f",
+              asphalt: "#5b6472",
+              signal: "#087f73",
+              paper: "#f5f7fb"
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      @keyframes shimmer {
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      [data-skeleton] {
+        display: none;
+      }
+
+      .is-loading [data-skeleton] {
+        display: block;
+      }
+
+      .is-loading [data-loaded-content] {
+        display: none;
+      }
+
+      .skeleton-shimmer {
+        position: relative;
+        overflow: hidden;
+        background: #edf1f6;
+      }
+
+      .skeleton-shimmer::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        transform: translateX(-100%);
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+        animation: shimmer 1.15s infinite;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add("is-loading");
+    </script>
+  </head>
+  <body class="min-h-screen bg-paper text-ink antialiased">
+    <div class="fixed inset-0 -z-10 bg-[#eef1f5]"></div>
+    <div class="fixed inset-0 -z-10 opacity-[0.18] [background-image:radial-gradient(#64748b_0.7px,transparent_0.7px)] [background-size:14px_14px]"></div>
+    <header class="border-b border-slate-200/80 bg-white/75 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <a href="/vehiculos" class="group">
+          <span class="block text-lg font-semibold tracking-tight">Garage Ledger</span>
+          <span class="mt-0.5 block text-xs text-asphalt">Vehículos y propietarios</span>
+        </a>
+        <nav class="flex w-full flex-wrap gap-2 rounded-xl border border-slate-200 bg-white/80 p-1 sm:w-auto">
+          <a href="/vehiculos" class="<%= activePage === 'vehicles' ? 'bg-signal text-white' : 'text-ink hover:bg-teal-50' %> rounded-xl px-4 py-1.5 text-sm font-medium transition">Vehículos</a>
+          <a href="/propietarios" class="<%= activePage === 'owners' ? 'bg-signal text-white' : 'text-ink hover:bg-teal-50' %> rounded-xl px-4 py-1.5 text-sm font-medium transition">Propietarios</a>
+        </nav>
+      </div>
+    </header>
+    <main class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">

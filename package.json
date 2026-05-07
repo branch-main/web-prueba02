@@ -1,0 +1,20 @@
+{
+  "name": "vehicle-owner-crud",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/server.js",
+    "db:setup": "bun scripts/setupDatabase.js",
+    "start": "bun src/server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1044.0",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "method-override": "^3.0.0",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {}
+}

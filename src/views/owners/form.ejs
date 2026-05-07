@@ -1,0 +1,40 @@
+<%- include("../partials/head", { pageTitle: `${title} | Garage Ledger`, activePage: "owners" }) %>
+
+<section class="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+  <div class="max-w-xl">
+    <h1 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl"><%= title %></h1>
+    <p class="mt-2 text-sm leading-6 text-asphalt">Registra el nombre del propietario para asociarlo a uno o más vehículos.</p>
+  </div>
+
+  <form action="<%= action %>" method="post" enctype="multipart/form-data" class="rounded-xl bg-white p-5 sm:p-7">
+    <% if (formError) { %>
+      <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"><%= formError %></div>
+    <% } %>
+
+    <div class="grid gap-5">
+      <label class="grid gap-2">
+        <span class="text-sm font-medium text-slate-700">Nombre</span>
+        <input name="name" value="<%= owner?.name || '' %>" required class="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 outline-none transition placeholder:text-slate-400 focus:border-signal focus:bg-white focus:ring-4 focus:ring-teal-100" placeholder="Mariana Torres">
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-medium text-slate-700">Imagen del propietario</span>
+        <input name="image" type="file" accept="image/*" class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-signal file:px-4 file:py-2 file:font-medium file:text-white">
+      </label>
+
+      <% if (owner?.image) { %>
+        <div>
+          <span class="mb-2 block text-sm font-medium text-slate-700">Imagen actual</span>
+          <img src="<%= getOwnerImageUrl(owner.image) %>" alt="Imagen actual de <%= owner.name %>" class="h-40 w-full rounded-xl border border-slate-200 object-cover sm:w-72">
+        </div>
+      <% } %>
+    </div>
+
+    <div class="mt-7 flex flex-wrap gap-3">
+      <button type="submit" class="rounded-xl bg-signal px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-teal-800">Guardar</button>
+      <a href="/propietarios" class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium transition hover:bg-slate-50">Cancelar</a>
+    </div>
+  </form>
+</section>
+
+<%- include("../partials/footer") %>

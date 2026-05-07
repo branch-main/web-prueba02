@@ -1,0 +1,50 @@
+<%- include("../partials/head", { pageTitle: `${title} | Garage Ledger`, activePage: "vehicles" }) %>
+
+<section class="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+  <div class="max-w-xl">
+    <h1 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl"><%= title %></h1>
+    <p class="mt-2 text-sm leading-6 text-asphalt">Completa los campos obligatorios y carga una imagen para identificar mejor el vehículo.</p>
+  </div>
+
+  <form action="<%= action %>" method="post" enctype="multipart/form-data" class="rounded-xl bg-white p-5 sm:p-7">
+    <% if (formError) { %>
+      <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"><%= formError %></div>
+    <% } %>
+
+    <div class="grid gap-5">
+      <label class="grid gap-2">
+        <span class="text-sm font-medium text-slate-700">Modelo</span>
+        <input name="model" value="<%= vehicle?.model || '' %>" required class="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 outline-none transition placeholder:text-slate-400 focus:border-signal focus:bg-white focus:ring-4 focus:ring-teal-100" placeholder="Toyota Corolla 2022">
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-medium text-slate-700">Propietario</span>
+        <select name="id_owner" required class="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 outline-none transition focus:border-signal focus:bg-white focus:ring-4 focus:ring-teal-100">
+          <option value="">Selecciona un propietario</option>
+          <% owners.forEach((owner) => { %>
+            <option value="<%= owner.id_owner %>" <%= String(vehicle?.id_owner || "") === String(owner.id_owner) ? "selected" : "" %>><%= owner.name %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-medium text-slate-700">Imagen del vehículo</span>
+        <input name="image" type="file" accept="image/*" class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-signal file:px-4 file:py-2 file:font-medium file:text-white">
+      </label>
+
+      <% if (vehicle?.image) { %>
+        <div>
+          <span class="mb-2 block text-sm font-medium text-slate-700">Imagen actual</span>
+          <img src="<%= getVehicleImageUrl(vehicle.image) %>" alt="Imagen actual de <%= vehicle.model %>" class="h-40 w-full rounded-xl border border-slate-200 object-cover sm:w-72">
+        </div>
+      <% } %>
+    </div>
+
+    <div class="mt-7 flex flex-wrap gap-3">
+      <button type="submit" class="rounded-xl bg-signal px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-teal-800">Guardar</button>
+      <a href="/vehiculos" class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium transition hover:bg-slate-50">Cancelar</a>
+    </div>
+  </form>
+</section>
+
+<%- include("../partials/footer") %>

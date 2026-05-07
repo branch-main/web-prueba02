@@ -1,0 +1,10 @@
+<%- include("../partials/head", { pageTitle: "Error | Garage Ledger", activePage: "" }) %>
+
+<section class="rounded-xl bg-white px-6 py-16 text-center">
+  <p class="mb-2 text-sm font-medium text-red-700">Error</p>
+  <h1 class="font-display text-3xl font-semibold tracking-tight">Algo salió mal</h1>
+  <p class="mx-auto mt-3 max-w-xl text-asphalt"><%= message %></p>
+  <a href="/vehiculos" class="mt-7 inline-flex rounded-xl bg-signal px-5 py-2.5 text-sm font-semibold text-white">Volver al CRUD</a>
+</section>
+
+<%- include("../partials/footer") %>
